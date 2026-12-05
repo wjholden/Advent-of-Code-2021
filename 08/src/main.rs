@@ -75,7 +75,7 @@ impl Number {
         for (index, n) in unknowns.iter().enumerate() {
             if n.bits() == 6 && n.similarity(&v[4]) == 4 {
                 v[9] = *n;
-                unknowns.remove(index);
+                unknowns.swap_remove(index);
                 break;
             }
         }
@@ -87,7 +87,7 @@ impl Number {
         for (index, n) in unknowns.iter().enumerate() {
             if n.bits() == 5 && n.similarity(&v[9]) == 4 {
                 v[2] = *n;
-                unknowns.remove(index);
+                unknowns.swap_remove(index);
                 break;
             }
         }
@@ -97,7 +97,7 @@ impl Number {
         for (index, n) in unknowns.iter().enumerate() {
             if n.similarity(&v[2]) == 3 {
                 v[5] = *n;
-                unknowns.remove(index);
+                unknowns.swap_remove(index);
                 break;
             }
         }
@@ -107,7 +107,7 @@ impl Number {
         for (index, n) in unknowns.iter().enumerate() {
             if n.bits() == 5 {
                 v[3] = *n;
-                unknowns.remove(index);
+                unknowns.swap_remove(index);
                 break;
             }
         }
@@ -117,7 +117,7 @@ impl Number {
         for (index, n) in unknowns.iter().enumerate() {
             if n.similarity(&v[5]) == 5 {
                 v[6] = *n;
-                unknowns.remove(index);
+                unknowns.swap_remove(index);
                 break;
             }
         }
